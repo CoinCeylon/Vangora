@@ -45,7 +45,6 @@
 
 
 
-
 ## 1. Why NoctisPass? (Problem & Dual-Chain Solution)
 
 Conventional Web2 ticketing platforms and naive single-chain NFT tickets suffer from four structural vulnerabilities that NoctisPass resolves at the protocol layer:
@@ -56,7 +55,6 @@ Conventional Web2 ticketing platforms and naive single-chain NFT tickets suffer 
 | **Secondary Royalty Loss** | Event organizers, artists, and sports boards earn `0%` on secondary market trades. | `ticket_market` enforces an atomic **on-chain royalty split (`royaltyBps`)** paid directly to `organizerAddress` inside the same UTXO spend transaction. |
 | **KYC & Privacy Oversharing** | Claiming 18+ VIP access or university student discounts (`-50%`) requires uploading raw NIC scans or student IDs to centralized servers. | **Midnight Compact ZK Circuits (`gate_privacy`)** evaluate private client-side witnesses (`nicBirthYear`, `studentCredentialHash`) and submit a zero-knowledge proof without leaking personal data. |
 | **QR Screenshot Replay Attacks** | Static QR codes can be screenshotted and shared across multiple phones to enter a venue twice. | Attendees present a **time-bucketed rotating QR code** bound to a secret witness. Scanning at `/gate` burns a one-time **ZK Nullifier** on Midnight and flips the Cardano CIP-68 datum to `used = True`. |
-
 
 ---
 
@@ -98,7 +96,7 @@ flowchart TB
 
     ORG -->|"Mint (100)+(222) with midnightCommitmentHex"| C_POL
     C_POL -->|"Lock (100) Reference UTXO"| C_MKT
-    TIX -->|"ResellTicket Redeemer (<= Cap + Royalty)"| C_MARKET
+    TIX -->|"ResellTicket Redeemer (<= Cap + Royalty)"| C_MKT
     GATE -->|"3a. Burn Nullifier (verifyGate)"| PROXY
     GATE -->|"3b. Flip used = True (MarkUsed)"| C_MKT
 ```
@@ -197,7 +195,19 @@ Written in **Compact** (`gate_privacy.compact`, compiled artifacts in `contracts
 
 ---
 
-## 5. Deployed Preprod Contracts & Event Catalog
+## 5. Technology Stack
+
+| Layer | Technologies & Libraries |
+| :--- | :--- |
+| **Cardano Smart Contracts** | Aiken (`Plutus V3`), CIP-68 Dynamic NFT Standard (`(100)` Reference + `(222)` User tokens) |
+| **Midnight ZK Circuits** | Compact Language (`ledger-v9`), Midnight Proof Server (`ZKIR` + Prover/Verifier Keys) |
+| **Frontend & Wallet SDKs** | Next.js (App Router), React, TypeScript, Tailwind CSS, `@meshsdk/core`, `@midnight-ntwrk/dapp-connector-api` |
+| **Relayer & RPC Infrastructure** | Node.js / `tsx`, `@midnight-ntwrk/wallet-sdk-facade`, Koios Cardano Preprod API, Blockfrost Midnight Preprod API |
+| **Supported Wallets** | Lace Wallet (Cardano Preprod + Midnight Preprod) |
+
+---
+
+## 6. Deployed Preprod Contracts & Event Catalog
 
 ### Live Testnet Addresses
 | Component | Network | Address / Identifier |
@@ -215,10 +225,10 @@ Written in **Compact** (`gate_privacy.compact`, compiled artifacts in `contracts
 
 ---
 
-## 6. Repository Structure
+## 7. Repository Structure
 
 ```text
-noctispass/
+Vangora/
 ├── app/
 │   ├── api/
 │   │   ├── koios/[...path]/route.ts
@@ -258,6 +268,9 @@ noctispass/
 │   │   └── zkGate.ts
 │   ├── config.ts
 │   └── ticket-rules.ts
+├── src/
+│   └── assets/
+│       └── images/
 ├── public/
 │   └── logo.svg
 └── docs/
@@ -266,10 +279,10 @@ noctispass/
 
 ---
 
-## 7. Prerequisites & Testnet Wallet Setup
+## 8. Prerequisites & Testnet Wallet Setup
 
 ### Software Requirements
-- **Node.js:** `v20.x` or `v22.x` / `v24.x` (`npm` included)
+- **Node.js:** `v20.x`, `v22.x`, or `v24.x` (`npm` included)
 - **Docker Desktop** *(optional if using an HTTPS Proof Server tunnel)*: Used to run `midnightnetwork/proof-server` locally on port `6300`.
 - **Aiken CLI** *(optional)*: Only required if editing `.ak` smart contracts; compiled Plutus V3 scripts are already bundled in `contracts/cardano/plutus.json`.
 - **Browser Wallet:** [Lace Wallet](https://www.lace.io/) extension for Chrome/Brave.
@@ -281,12 +294,12 @@ noctispass/
 
 ---
 
-## 8. Step-by-Step Installation & Configuration
+## 9. Step-by-Step Installation & Configuration
 
 ### Step 1: Clone Repository & Install Dependencies
 ```bash
-git clone <your-repository-url> noctispass
-cd noctispass
+git clone [https://github.com/CoinCeylon/Vangora.git](https://github.com/CoinCeylon/Vangora.git)
+cd Vangora
 npm install
 
 cd contracts/midnight
@@ -295,7 +308,7 @@ cd ../..
 ```
 
 ### Step 2: Configure Frontend Environment (`.env.local`)
-Create `.env.local` in the project root (`/noctispass/.env.local`):
+Create `.env.local` in the project root (`Vangora/.env.local`):
 
 ```env
 NEXT_PUBLIC_NETWORK=preprod
@@ -332,7 +345,7 @@ MIDNIGHT_MNEMONIC="word1 word2 word3 ... word24"
 
 ---
 
-## 9. Running the Full Stack
+## 10. Running the Full Stack
 
 Open **three terminals** to run the complete dual-chain application:
 
@@ -371,7 +384,7 @@ Open **[http://localhost:3000](http://localhost:3000)** in Chrome/Brave with **L
 
 ---
 
-## 10. Judge & Evaluator Walkthrough (5-Minute Verification Script)
+## 11. Judge & Evaluator Walkthrough (5-Minute Verification Script)
 
 Use this step-by-step sequence to verify every feature on-chain:
 
@@ -419,8 +432,9 @@ Use this step-by-step sequence to verify every feature on-chain:
 
 ---
 
-## 11. Security & Attack Prevention Matrix
+## 12. Security, Privacy & Regulatory Alignment
 
+### Attack Prevention Matrix
 | Attack Vector | Attack Method | NoctisPass Cryptographic Defense |
 | :--- | :--- | :--- |
 | **Scalper Price Gouging** | Submitting raw Cardano CLI/SDK transactions directly to `ticket_market` above the price cap. | `ticket_market.ak` validates `resale_price <= datum.max_resale_lovelace` inside the Plutus V3 script on every spend. |
@@ -428,9 +442,13 @@ Use this step-by-step sequence to verify every feature on-chain:
 | **QR Screenshot Sharing** | Screenshotting a valid ticket QR and sending it to another person at a second gate. | Rotating QR time-buckets expire stale screenshots, and the first scan permanently adds `nullifierHex` to Midnight's `spentNullifiers` set and sets `used = True` on Cardano. |
 | **Identity / DOB Leaks** | Scraping public blockchain explorers for attendee birth years or student IDs. | Private witnesses stay strictly inside local browser memory/storage and never appear in Cardano datums or Midnight ledger state. |
 
+### Data Minimization & Production Roadmap
+- **Privacy-by-Design (PDPA Alignment):** Because attendee NIC birth years and university student IDs are evaluated strictly inside client-side Midnight ZK witnesses and never persisted to centralized databases or public ledgers, NoctisPass satisfies strict data-minimization standards under Sri Lanka's Personal Data Protection Act (PDPA).
+- **Fiat-to-Chain Production Architecture:** While the current deployment operates on Cardano Preprod and Midnight Preprod (`tADA` / `tDUST`), the gasless relayer architecture is designed to pair seamlessly with local LKR payment gateways (e.g., LankaQR / PayHere) in production—allowing mainstream attendees to check out in LKR while CIP-68 anti-scalping passes and ZK proofs settle automatically in the background.
+
 ---
 
-## 12. Troubleshooting & WSL2 Networking Reference
+## 13. Troubleshooting & WSL2 Networking Reference
 
 - **Lace Fails to Sign Plutus Transaction (`MissingCollateral`):**
   Open Lace -> **Settings** -> **Collateral** and lock `5 tADA` on Preprod.
