@@ -6,9 +6,9 @@
 
 ---
 
-# NoctisPass — Dual-Chain Anti-Scalping & Zero-Knowledge Event Ticketing Protocol
-
 <div align="center">
+
+# NoctisPass — Dual-Chain Anti-Scalping & Zero-Knowledge Event Ticketing Protocol
 
 
 [![Cardano Preprod](https://img.shields.io/badge/Cardano-Preprod%20%7C%20Plutus%20V3-0033AD?style=for-the-badge&logo=cardano&logoColor=white)](https://preprod.cexplorer.io/)
