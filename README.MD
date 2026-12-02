@@ -1,14 +1,16 @@
+<div align="center">
 <p align="center">
   <img src="docs/screenshots/noctispass-logo.png" alt="NoctisPass Logo" width="220" />
 </p>
-
+</div>
 
 ---
 
 # NoctisPass — Dual-Chain Anti-Scalping & Zero-Knowledge Event Ticketing Protocol
 
-
 <div align="center">
+
+
 [![Cardano Preprod](https://img.shields.io/badge/Cardano-Preprod%20%7C%20Plutus%20V3-0033AD?style=for-the-badge&logo=cardano&logoColor=white)](https://preprod.cexplorer.io/)
 [![Aiken Smart Contracts](https://img.shields.io/badge/Aiken-CIP--68%20Dynamic%20NFTs-7C3AED?style=for-the-badge)](https://aiken-lang.org/)
 [![Midnight Preprod](https://img.shields.io/badge/Midnight-Preprod%20%7C%20Compact%20ZK-111827?style=for-the-badge)](https://midnight.network/)
@@ -17,6 +19,7 @@
 </div>
 
 ---
+
 **NoctisPass** is a decentralized, privacy-preserving event ticketing protocol that eliminates predatory bot scalping, secondary-market royalty evasion, QR screenshot counterfeiting, and attendee identity leaks by uniting **Cardano Plutus V3 (CIP-68)** smart contracts with **Midnight Zero-Knowledge (Compact)** circuits.
 
 > **Core Innovation:** Financial rules (resale price ceilings, automatic organizer royalties, and on-chain ticket state) are enforced publicly on **Cardano UTXOs**, while sensitive attendee attributes (18+ age verification, university student discounts, and single-use entry nullifiers) are proven privately in zero knowledge on **Midnight** without exposing National Identity Card (NIC) numbers, birth dates, or student registration IDs.
