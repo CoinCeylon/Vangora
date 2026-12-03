@@ -2,6 +2,8 @@
   <img src="docs/screenshots/noctispass-logo.png" alt="NoctisPass Logo" width="220" />
 </p>
 
+<div align="center">
+  
 # NoctisPass — Dual-Chain Anti-Scalping & Zero-Knowledge Event Ticketing Protocol
 
 [![Built by CoinCeylon](https://img.shields.io/badge/Built%20By-CoinCeylon%20%7C%20Vangora-059669?style=for-the-badge&logo=github&logoColor=white)](https://github.com/CoinCeylon/Vangora)
@@ -9,6 +11,8 @@
 [![Aiken Smart Contracts](https://img.shields.io/badge/Aiken-CIP--68%20Dynamic%20NFTs-7C3AED?style=for-the-badge)](https://aiken-lang.org/)
 [![Midnight Preprod](https://img.shields.io/badge/Midnight-Preprod%20%7C%20Compact%20ZK-111827?style=for-the-badge)](https://midnight.network/)
 [![Next.js App Router](https://img.shields.io/badge/Next.js-App%20Router%20%2B%20MeshSDK-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+
+</div>
 
 **NoctisPass** is a decentralized, privacy-preserving event ticketing protocol built by **CoinCeylon** that eliminates predatory bot scalping, secondary-market royalty evasion, QR screenshot counterfeiting, and attendee identity leaks by uniting **Cardano Plutus V3 (CIP-68)** smart contracts with **Midnight Zero-Knowledge (Compact)** circuits.
 
