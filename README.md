@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="src/assets/images/noctispass-logo.gif" alt="NoctisPass Logo" width="420" />
+  <img src="src/assets/images/noctispass-logo.gif" alt="NoctisPass Logo" width="520" />
 
 
 
@@ -11,7 +11,7 @@
 
 
 <div align="center">
-  <img src="src/assets/images/noctispass-logo.svg" alt="NoctisPass Logo" width="420" />
+  <img src="src/assets/images/noctispass-logo.svg" alt="NoctisPass Logo" width="320" />
 
 [![Cardano Preprod](https://img.shields.io/badge/Cardano-Preprod%20Plutus%20V3-0033AD?logo=cardano&logoColor=white)](https://preprod.cexplorer.io)
 [![Midnight Network](https://img.shields.io/badge/Midnight-Ledger%209%20ZK%20Proofs-6D28D9)](https://docs.midnight.network)
