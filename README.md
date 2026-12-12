@@ -150,7 +150,7 @@ If you are brand new to Cardano or using the multi-chain **Lace Wallet (Cardano 
 
 ### Step 7.1: Clone & Install Packages
 ```bash
-git clone <your-repo-url> noctispass
+git clone https://github.com/CoinCeylon/Vangora.git noctispass
 cd noctispass
 npm install
 ```
