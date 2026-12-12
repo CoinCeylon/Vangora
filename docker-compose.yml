@@ -1,0 +1,7 @@
+services:
+  proof-server:
+    image: midnightnetwork/proof-server:latest
+    container_name: noctispass-proof-server
+    ports:
+      - "6300:6300"
+    restart: unless-stopped
