@@ -1,0 +1,39 @@
+{
+  "version": { "major": 3, "minor": 1 },
+  "do_communications_commitment": true,
+  "inputs": [
+    { "name": "%minAllowedBirthYear.0", "type": "Scalar<BLS12-381>" },
+    { "name": "%requireStudent.1", "type": "Scalar<BLS12-381>" },
+    { "name": "%commitment.2", "type": "Scalar<BLS12-381>" },
+    { "name": "%commitment.3", "type": "Scalar<BLS12-381>" }
+  ],
+  "outputs": [
+  ],
+  "instructions": [
+    { "op": "constrain_bits", "val": "%minAllowedBirthYear.0", "bits": 16 },
+    { "op": "constrain_to_boolean", "val": "%requireStudent.1" },
+    { "op": "constrain_bits", "val": "%commitment.2", "bits": 8 },
+    { "op": "constrain_bits", "val": "%commitment.3", "bits": 248 },
+    { "op": "private_input", "type": "Scalar<BLS12-381>", "output": "%birthYear.4", "guard": null },
+    { "op": "constrain_bits", "val": "%birthYear.4", "bits": 16 },
+    { "op": "less_than", "output": "%t.5", "a": "%minAllowedBirthYear.0", "b": "%birthYear.4", "bits": 16 },
+    { "op": "cond_select", "output": "%t.6", "bit": "%t.5", "a": "0x00", "b": "0x01" },
+    { "op": "assert", "cond": "%t.6" },
+    { "op": "private_input", "type": "Scalar<BLS12-381>", "output": "%validStudent.7", "guard": "%requireStudent.1" },
+    { "op": "constrain_to_boolean", "val": "%validStudent.7" },
+    { "op": "cond_select", "output": "%t.8", "bit": "%requireStudent.1", "a": "%validStudent.7", "b": "0x01" },
+    { "op": "assert", "cond": "%t.8" },
+    { "op": "private_input", "type": "Scalar<BLS12-381>", "output": "%t.9", "guard": "%requireStudent.1" },
+    { "op": "constrain_bits", "val": "%t.9", "bits": 8 },
+    { "op": "private_input", "type": "Scalar<BLS12-381>", "output": "%t.10", "guard": "%requireStudent.1" },
+    { "op": "constrain_bits", "val": "%t.10", "bits": 248 },
+    { "op": "impact", "guard": "%requireStudent.1", "inputs": ["0x70", "0x01", "0x01", "0x02"] },
+    { "op": "impact", "guard": "%requireStudent.1", "inputs": ["0x0e", "0x01"] },
+    { "op": "impact", "guard": "%requireStudent.1", "inputs": ["0xa1"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x70", "0x01", "0x01", "0x00"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x10", "0x01", "0x01", "0x20", "%commitment.2", "%commitment.3"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x11", "0x00"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0x91"] },
+    { "op": "impact", "guard": "0x01", "inputs": ["0xa1"] }
+  ]
+}

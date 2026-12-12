@@ -1,0 +1,8 @@
+{
+  "network": "preprod",
+  "contract": "gate_privacy",
+  "contractAddress": "c551aa44ed883bd49f5af5fb6282829cf2563373cb3e45fe3cab01118f706cc8",
+  "deployerUnshieldedAddress": "mn_addr_preprod1lf5y89692wyml8h5veqm7utxz88lqr2djsa2dd76gug62qqhjn2scdshmx",
+  "txId": "00af9be7e32f412c0a210e97b0f4ece95275293983bdbd5b52bd34729f25fb9fdf",
+  "deployedAt": "2026-11-25T10:06:23.419565+00:00"
+}

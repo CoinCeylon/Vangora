@@ -1,0 +1,99 @@
+{
+  "manifest-version": "1",
+  "compiler-version": "0.36.0",
+  "compiler-commit": "b5d9e4dfc532fe47011c4f6296e254f4853eb469",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
+  "compiler": {
+    "type": "directory",
+    "contract-info.json": {
+      "type": "file",
+      "size": 2731,
+      "hash": "2f1e5511de97bf9edaca51f24923607a9ce7af5ce5046c10d04093afcb1e5703"
+    }
+  },
+  "contract": {
+    "type": "directory",
+    "index.d.ts": {
+      "type": "file",
+      "size": 3627,
+      "hash": "7455ac89519c292660191bf6ed93fe8fb2343a0da63d843c8d56efd23e7bc158"
+    },
+    "index.js": {
+      "type": "file",
+      "size": 50788,
+      "hash": "14afb152c365956cd84c205a0394d84831ce4c17eca4a272738957a94667c2cd"
+    },
+    "index.js.map": {
+      "type": "file",
+      "size": 2069,
+      "hash": "0f4934714bc5207c559dab7134e848ff69a21e7a05c586c66063581b2c433c77"
+    }
+  },
+  "zkir": {
+    "type": "directory",
+    "claimAgeOrStudentTier.bzkir": {
+      "type": "file",
+      "size": 729,
+      "hash": "c1fb86b0df2f7894e14e516b201a21708e763185af76aecc7789820f5faeacb7"
+    },
+    "claimAgeOrStudentTier.zkir": {
+      "type": "file",
+      "size": 2411,
+      "hash": "1f6a8987279532b95c14173eca53c8164bbbbcde003c950339906e1d1d8839bc"
+    },
+    "registerTicketCommitment.bzkir": {
+      "type": "file",
+      "size": 436,
+      "hash": "be68fe5d1d34696430784edee5d3be12e3552592917ea6629b0c4133df4956fd"
+    },
+    "registerTicketCommitment.zkir": {
+      "type": "file",
+      "size": 1432,
+      "hash": "132089e82ef82e6e06d6a59662a0c8ef39cf8e425ef095040e58f831d5b37fe8"
+    },
+    "verifyAndConsumeGateEntry.bzkir": {
+      "type": "file",
+      "size": 878,
+      "hash": "cf5f63495dd2dc322ed8d86814735acc2dbe705673c0dd8076f6620880a15428"
+    },
+    "verifyAndConsumeGateEntry.zkir": {
+      "type": "file",
+      "size": 3043,
+      "hash": "ec6cf0960e79a7dce4c8e1d0868af8ea2c5f35b18b895ed7d33f0d6efdcb3fe3"
+    }
+  },
+  "keys": {
+    "type": "directory",
+    "claimAgeOrStudentTier.prover": {
+      "type": "file",
+      "size": 445865,
+      "hash": "427c7e923465f0dd204855f3410e8787d5b5212d2cc6766672dbca7f37a6610a"
+    },
+    "claimAgeOrStudentTier.verifier": {
+      "type": "file",
+      "size": 1353,
+      "hash": "e3734edba935d27c71f89e892a8802ad1b623852053d45fe13c611cfaa16b140"
+    },
+    "registerTicketCommitment.prover": {
+      "type": "file",
+      "size": 224388,
+      "hash": "a1c6e09f3c105e07a362499c81dcce6ec712d17e889b0c3ce546627d11aedaf4"
+    },
+    "registerTicketCommitment.verifier": {
+      "type": "file",
+      "size": 1353,
+      "hash": "4ab3b19c44194381d6eb9c6788233280132c39a130c1bc8e74b9d9355eff311f"
+    },
+    "verifyAndConsumeGateEntry.prover": {
+      "type": "file",
+      "size": 11277438,
+      "hash": "01fb439a3b49e071bf8063fd5379ff9245ec643e4f2480f3af72b560dcf81407"
+    },
+    "verifyAndConsumeGateEntry.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "a0e78470d00bd18a47d976ead185a1531f376b424abe227b49094ebf0469a3b0"
+    }
+  }
+}

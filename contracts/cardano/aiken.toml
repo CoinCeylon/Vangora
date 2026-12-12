@@ -1,0 +1,16 @@
+name = "noctispass/cardano"
+version = "1.0.0"
+compiler = "v1.1.9"
+plutus = "v3"
+license = "Apache-2.0"
+description = "NoctisPass CIP-68 Anti-Scalping Ticketing Plutus V3 Smart Contracts"
+
+[repository]
+user = "noctispass"
+project = "noctispass"
+platform = "github"
+
+[[dependencies]]
+name = "aiken-lang/stdlib"
+version = "v2.2.0"
+source = "github"

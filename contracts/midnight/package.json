@@ -1,0 +1,27 @@
+{
+  "name": "@noctispass/midnight-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "compile": "compact compile src/gate_privacy.compact src/managed/gate_privacy",
+    "deploy": "tsx scripts/deploy.ts"
+  },
+  "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "0.21.0",
+    "@midnight-ntwrk/midnight-js-contracts": "5.0.1",
+    "@midnight-ntwrk/midnight-js-http-client-proof-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-indexer-public-data-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-types": "5.0.1",
+    "@midnight-ntwrk/wallet-sdk-dust-wallet": "^5.1.0",
+    "@midnight-ntwrk/wallet-sdk-facade": "^5.0.1",
+    "@midnight-ntwrk/wallet-sdk-hd": "^4.0.0",
+    "@midnight-ntwrk/wallet-sdk-shielded": "^4.0.1",
+    "@midnight-ntwrk/wallet-sdk-unshielded-wallet": "^4.0.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  }
+}

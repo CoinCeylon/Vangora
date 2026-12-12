@@ -1,0 +1,6 @@
+{
+  "name": "NoctisPass",
+  "description": "Anti-Scalping Concert & Sports Ticketing Application on Cardano Preprod and Midnight Preprod (Ledger 9).",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

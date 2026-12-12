@@ -1,0 +1,51 @@
+pragma language_version >= 0.14;
+
+import CompactStandardLibrary;
+
+export ledger registeredCommitments: Set<Bytes<32>>;
+export ledger spentNullifiers: Set<Bytes<32>>;
+export ledger verifiedStudentTickets: Counter;
+
+witness secretTicketKey(): Bytes<32>;
+witness nicBirthYear(): Uint<16>;
+witness studentCredentialHash(): Bytes<32>;
+witness studentIssuerSignatureValid(): Boolean;
+
+export circuit registerTicketCommitment(commitment: Bytes<32>): [] {
+  const disclosedCommitment = disclose(commitment);
+  assert(!registeredCommitments.member(disclosedCommitment), "Commitment already registered");
+  registeredCommitments.insert(disclosedCommitment);
+}
+
+export circuit claimAgeOrStudentTier(
+  minAllowedBirthYear: Uint<16>,
+  requireStudent: Boolean,
+  commitment: Bytes<32>
+): [] {
+  const birthYear = nicBirthYear();
+  assert(birthYear <= minAllowedBirthYear, "Attendee does not meet minimum age requirement");
+
+  if (disclose(requireStudent)) {
+    const validStudent = studentIssuerSignatureValid();
+    assert(validStudent, "Invalid university student credential attestation");
+    const _cred = studentCredentialHash();
+    verifiedStudentTickets.increment(1);
+  }
+
+  const disclosedCommitment = disclose(commitment);
+  registeredCommitments.insert(disclosedCommitment);
+}
+
+export circuit verifyAndConsumeGateEntry(eventSalt: Bytes<32>): [] {
+  const secret = secretTicketKey();
+  const commitment = persistentHash<Vector<2, Bytes<32>>>([secret, eventSalt]);
+  const disclosedCommitment = disclose(commitment);
+  assert(registeredCommitments.member(disclosedCommitment), "Unknown or unregistered ticket commitment");
+
+  const gateDomain: Bytes<32> = pad(32, "NOCTIS_GATE_V1");
+  const nullifier = persistentHash<Vector<2, Bytes<32>>>([secret, gateDomain]);
+  const disclosedNullifier = disclose(nullifier);
+
+  assert(!spentNullifiers.member(disclosedNullifier), "Ticket nullifier already spent at gate");
+  spentNullifiers.insert(disclosedNullifier);
+}
