@@ -1,3 +1,10 @@
+<div align="center">
+  <img src="docs/screenshots/noctispass-logo.png" alt="NoctisPass Logo" width="220" />
+</p>
+
+
+  
+
 # 🌙 NoctisPass — Privacy-Preserving Anti-Scalping Ticketing on Cardano & Midnight
 
 [![Cardano Preprod](https://img.shields.io/badge/Cardano-Preprod%20Plutus%20V3-0033AD?logo=cardano&logoColor=white)](https://preprod.cexplorer.io)
@@ -9,6 +16,7 @@
 
 ---
 
+</div>
 ## 📑 Table of Contents
 
 1. [✨ Why NoctisPass Is Unique (Business & Engineering Value)](#-1-why-noctispass-is-unique-business--engineering-value)
@@ -32,14 +40,19 @@ Traditional Web2 ticketing platforms—and basic NFT ticket apps—suffer from f
 - 🛡️ **On-Chain Anti-Scalping Price Ceilings (`ResellTicket`):**
   Every ticket is minted as an atomic **CIP-68 token pair**—a `(222)` User NFT held by the fan and a `(100)` Reference NFT locked inside the `ticket_market` Plutus V3 smart contract (`addr_test1wru7...`). The organizer sets a strict maximum resale markup (`0%` to `25%`) at mint time. Any transaction attempting to resell a ticket above `max_resale_price_lovelace` is rejected on-chain by the Cardano validator.
 - 💰 **Automated Secondary-Market Royalties (`royalty_bps`):**
+- 
   When a fan resells a ticket peer-to-peer, the smart contract automatically splits the payment in a single atomic transaction: the organizer's royalty percentage (`royalty_bps`) goes straight to `organizer_pkh`, and the net balance goes directly to the seller—with no middleman platform holding funds.
 - 🔐 **Zero-Knowledge Tier Eligibility (Privacy-First):**
+- 
   Fans unlock restricted tiers—such as **18+ VIP Deck** (`birthYear <= 2008`) or **University Student (`-50%` discount)**—by generating a **Midnight Zero-Knowledge Proof** locally in their browser. Only a cryptographic commitment hash is stored on-chain; names, birth years, and student IDs stay private in the user's browser.
 - ⏱️ **Anti-Screenshot 15-Second Rotating QR + Nullifier Burn (`/gate`):**
+- 
   Tickets in `/my-tickets` display a live QR code that rotates every **15 seconds**. At the venue entrance, the Gate Scanner burns the ticket's single-use Midnight ZK `nullifierHex` and updates the Cardano `(100)` Reference datum to `is_used = True` (`MarkUsed`). Reusing an old screenshot or scanning the same pass twice triggers an immediate **ENTRY DENIED** replay block.
 - 🔥 **Post-Event Treasury Recovery (`BurnExpired`):**
+- 
   On Cardano, each `(100)` Reference UTXO locks **`2.5 tADA`** inside the smart contract as a minimum-UTXO deposit. Once an event ends or tickets are used, the organizer can click **Burn & Reclaim** in `/organizer` to permanently burn the `(100)` Reference NFT and refund the **`2.5 tADA` deposit** back into their wallet—while the fan keeps their `(222)` NFT as a collectible digital souvenir.
 - 🪪 **Passwordless Smart Wallet Detection + `"View As"` Pill (`/portal`):**
+- 
   NoctisPass replaces Web2 email/password sign-up walls with cryptographic wallet identity. Your connected CIP-30 wallet (`Lace`) proves on-chain authority (`organizer_pkh`, `gate_operator_pkh`, or `(222)` ticket ownership), while a non-blocking floating **`"View As"` pill** lets evaluators switch between **Fan**, **Organizer**, and **Gate** perspectives in one click.
 
 ---
