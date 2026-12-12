@@ -191,7 +191,7 @@ Starts in seconds on most machines with no Docker overhead.
    ```bash
    node contracts/midnight/scripts/fast-relayer.mjs
    ```
-   *(On Windows / WSL 1, run `node.exe scripts/fast-relayer.mjs`.)*
+   *(On Windows / WSL 1, run `node.exe contracts/midnight/scripts/fast-relayer.mjs`.)*
 
 2. **Terminal 2 — Start the NoctisPass Web App:**
    ```bash
