@@ -189,7 +189,7 @@ Starts in seconds on most machines with no Docker overhead.
 
 1. **Terminal 1 — Start the No-Sync Midnight Fast Relayer:**
    ```bash
-   node scripts/fast-relayer.mjs
+   node contracts/midnight/scripts/fast-relayer.mjs
    ```
    *(On Windows / WSL 1, run `node.exe scripts/fast-relayer.mjs`.)*
 
