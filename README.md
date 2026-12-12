@@ -105,13 +105,12 @@ NoctisPass supports **two execution modes** depending on your hardware and wheth
 
 ## 👛 6. Beginner's Guide: Lace Wallet, Free tADA & Collateral
 
-If you are brand new to Cardano, follow these steps once to set up your browser wallet:
+If you are brand new to Cardano or using the multi-chain **Lace Wallet (Cardano + Midnight)**, follow these steps once to prepare your wallet:
 
 ### Step 6.1: Install Lace & Switch to Preprod Testnet
 1. Install the **Lace Wallet** browser extension from [https://www.lace.io/](https://www.lace.io/) and create a wallet (write down your 24-word recovery phrase securely).
-2. Open Lace, click your **Profile Avatar / Gear Icon** (top-right corner), and open **Settings**.
-3. Click **Network** and switch from `Mainnet` to **`Preprod`**.
-4. Return to the Lace home screen, click **Receive**, and copy your testnet address (it starts with **`addr_test1...`**).
+2. Open Lace, click the **Gear Icon (Settings)** in the bottom dock, select **Network**, and switch from `Mainnet` to **`Preprod`** (confirm **`Testnet`** and **`Synced`** appear in the Lace menu).
+3. Click **Receive** and copy your Cardano testnet address (it starts with **`addr_test1...`**).
 
 ### Step 6.2: Claim Free Test ADA (`tADA`)
 1. Open the **Cardano Preprod Faucet**: [https://docs.cardano.org/cardano-testnets/tools/faucet/](https://docs.cardano.org/cardano-testnets/tools/faucet/)
@@ -120,12 +119,17 @@ If you are brand new to Cardano, follow these steps once to set up your browser 
 4. Wait ~20–30 seconds until **`10,000 tADA`** appears in your Lace wallet.
 
 ### Step 6.3: Enable Wallet Collateral (Required for Smart Contracts)
-Cardano Plutus V3 smart contracts require a dedicated **`5 tADA` collateral UTXO** in your wallet before you can mint, buy, resell, scan at the gate, or burn tickets.
+> **Why is Collateral hidden inside Account Center?** In the newer multi-chain **Lace Wallet**, your wallet manages separate **`Midnight #0`** and **`Cardano #0`** accounts. Because Collateral is specific to Cardano Plutus smart contracts, it lives inside your **`Cardano #0`** account menu rather than the main settings screen.
 
-1. Open **Lace** → click the **Profile / Gear Icon** (top right) → **Settings**.
-2. Scroll down and select **Collateral**.
-3. Enter your Lace spending password and click **Set Collateral** (Lace automatically splits a `5 tADA` collateral UTXO from your balance).
-4. Confirm that Collateral displays **Active (`5 tADA`)**.
+1. Open **Lace** and press the **purple round Lace orb button** in the bottom-center navigation bar, then tap **Accounts**.
+2. Inside **Account Center**, tap **`Cardano #0`** (under `Lace Wallet #0`).
+3. Tap **Collateral** (*"Add or remove collateral for legacy DApps on Cardano"*), enter your Lace spending password, and confirm to dedicate **`5 tADA`** as your active collateral UTXO.
+
+### 📸 Lace Wallet Collateral Step-by-Step Preview
+
+| 1. Press Purple Lace Orb → Tap `Accounts` | 2. In Account Center → Select `Cardano #0` | 3. Tap `Collateral` & Set `5 tADA` |
+| :---: | :---: | :---: |
+| ![Lace Purple Orb Accounts](docs/screenshots/01-lace-purple-orb-accounts.png) | ![Lace Select Cardano Account](docs/screenshots/02-lace-select-cardano-account.png) | ![Lace Cardano Collateral](docs/screenshots/03-lace-cardano-collateral.png) |
 
 ---
 
@@ -144,7 +148,7 @@ Create a `.env.local` file in the project root (`noctispass/.env.local`) and pas
 ```env
 # Network & No-Sync Cardano Provider (No API key needed)
 NEXT_PUBLIC_NETWORK=preprod
-NEXT_PUBLIC_KOIOS_URL=[https://preprod.koios.rest/api/v1](https://preprod.koios.rest/api/v1)
+NEXT_PUBLIC_KOIOS_URL=https://preprod.koios.rest/api/v1
 
 # Compiled Plutus V3 Smart Contract Addresses (Cardano Preprod)
 NEXT_PUBLIC_CARDANO_SCRIPT_ADDRESS=addr_test1wru7exl2em3j03l0zpzqqgt9vsx6zehmjwfaytllu9gne6qxanrau
@@ -155,7 +159,7 @@ NEXT_PUBLIC_ORGANIZER_ADDRESS=addr_test1q...your_lace_address_here
 
 # Midnight Network Endpoints (Auto-falls back locally if Docker is offline)
 NEXT_PUBLIC_PROOF_SERVER_URL=http://localhost:6300
-NEXT_PUBLIC_MIDNIGHT_INDEXER_URL=[https://indexer.preprod.midnight.network/api/v0](https://indexer.preprod.midnight.network/api/v0)
+NEXT_PUBLIC_MIDNIGHT_INDEXER_URL=https://indexer.preprod.midnight.network/api/v0
 NEXT_PUBLIC_MIDNIGHT_INDEXER_WS_URL=wss://indexer.preprod.midnight.network/api/v0/ws
 NEXT_PUBLIC_MIDNIGHT_CONTRACT_ADDRESS=
 ```
@@ -234,11 +238,11 @@ You can walk through the entire ticket lifecycle using **one Lace Preprod wallet
 2. Select an event card and pick a restricted tier:
    - **18+ VIP Deck:** Enter a qualifying birth year (e.g., `2002`).
    - **University Student (`-50%`):** Enter a student ID (e.g., `RUSL_23_042`).
-3. Click **Generate Midnight ZK Proof & Buy Ticket**. NoctisPass generates your zero-knowledge eligibility witness locally in the browser without exposing raw personal data on-chain, then opens Lace to sign the purchase.
+3. Click **Buy with ZK Privacy**. NoctisPass generates your zero-knowledge eligibility witness locally in the browser without exposing raw personal data on-chain, then opens Lace to sign the purchase.
 
 ### Step 4: Display Rotating Gate QR & Resell P2P Under Caps (`/my-tickets`)
 1. Open **`/my-tickets`** (**Fan Ticket Vault**).
-2. **Venue Entry QR:** Click **Show 15s Rotating Gate QR**. The QR payload updates every **15 seconds** so screenshots expire quickly. Click **Copy QR Payload** for fast testing.
+2. **Venue Entry QR:** Click **Show 15s Rotating Gate QR**. The QR payload updates every **15 seconds** so screenshots expire quickly. Click **Copy QR Payload** (or **Sign Bucket with Lace (CIP-8)**) for gate entry.
 3. **Anti-Scalping P2P Resale:** Enter a buyer's `addr_test1...` address and a resale price:
    - Entering a price **above** the `Max Resale Cap` (e.g., `50 tADA` on a `27.5 tADA` cap) is blocked by both the UI and the Plutus V3 validator.
    - Entering a valid price (e.g., `27 tADA`) and clicking **Resell Ticket On-Chain** atomically sends `5%` royalty to the organizer, `95%` to you, and transfers the `(222)` NFT to the buyer.
@@ -261,15 +265,15 @@ You can walk through the entire ticket lifecycle using **one Lace Preprod wallet
 
 | 1. Marketplace & Live CIP-68 Passes (`/`) | 2. Organizer Studio: Mint & Burn Reclaim (`/organizer`) |
 | :---: | :---: |
-| ![Marketplace ZK Events](docs/screenshots/01-marketplace-zk-events.png) | ![Organizer Mint and Burn](docs/screenshots/02-organizer-mint-and-burn.png) |
+| ![Marketplace ZK Events](docs/screenshots/04-marketplace-zk-events.png) | ![Organizer Mint and Burn](docs/screenshots/05-organizer-mint-and-burn.png) |
 
 | 3. On-Chain Anti-Scalping Price Cap Enforcer (`/my-tickets`) | 4. 15-Second Rotating Anti-Screenshot QR (`/my-tickets`) |
 | :---: | :---: |
-| ![Anti-Scalping Cap Enforcer](docs/screenshots/03-my-tickets-anti-scalping-cap.png) | ![15s Rotating Gate QR](docs/screenshots/04-my-tickets-rotating-qr.png) |
+| ![Anti-Scalping Cap Enforcer](docs/screenshots/06-my-tickets-anti-scalping-cap.png) | ![15s Rotating Gate QR](docs/screenshots/07-my-tickets-rotating-qr.png) |
 
 | 5. Gate Scanner: ZK & MarkUsed Verified (`/gate`) | 6. Gate Scanner: Replay Attack Blocked (`/gate`) |
 | :---: | :---: |
-| ![Gate Access Granted](docs/screenshots/05-gate-scanner-access-granted.png) | ![Gate Replay Denied](docs/screenshots/06-gate-scanner-replay-denied.png) |
+| ![Gate Access Granted](docs/screenshots/08-gate-scanner-access-granted.png) | ![Gate Replay Denied](docs/screenshots/09-gate-scanner-replay-denied.png) |
 
 ---
 
@@ -289,7 +293,7 @@ Network transaction fees shown below are approximate Cardano Preprod estimates a
 ## 🩹 11. Troubleshooting
 
 - **⚠️ `Lace wallet has no collateral UTXO configured`:**
-  Open Lace → **Settings** → **Collateral** → **Set Collateral** (requires at least `10 tADA` in your Preprod wallet).
+  Open Lace → press the **purple round Lace orb button** → **Accounts** → **`Cardano #0`** → **Collateral** → set **`5 tADA`** (requires at least `10 tADA` in your Preprod wallet).
 - **🔄 Changes to `.env.local` do not take effect:**
   Next.js reads `NEXT_PUBLIC_*` environment variables at startup. Stop the dev server (`Ctrl + C`) and restart `npm run dev`.
 - **🧹 Stale browser cache after updating UI components:**
