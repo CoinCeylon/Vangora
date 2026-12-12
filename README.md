@@ -168,13 +168,13 @@ NEXT_PUBLIC_CARDANO_SCRIPT_ADDRESS=addr_test1wru7exl2em3j03l0zpzqqgt9vsx6zehmjwf
 NEXT_PUBLIC_CARDANO_POLICY_ID=<YOUR_GENERATED_POLICY_ID>
 
 # Your Lace Preprod Wallet Address (Receives Primary Sales & Secondary Royalties)
-NEXT_PUBLIC_ORGANIZER_ADDRESS=addr_test1q...your_lace_address_here
+NEXT_PUBLIC_ORGANIZER_ADDRESS=addr_test1q...your_lace_address_here #paste the Cardano receive address here
 
 # Midnight Network Endpoints (Auto-falls back locally if Docker is offline)
-NEXT_PUBLIC_PROOF_SERVER_URL=http://localhost:6300
+NEXT_PUBLIC_PROOF_SERVER_URL=http://localhost:6300 #(If You have docker run, paste the address here, if not leaave this )
 NEXT_PUBLIC_MIDNIGHT_INDEXER_URL=https://indexer.preprod.midnight.network/api/v0
 NEXT_PUBLIC_MIDNIGHT_INDEXER_WS_URL=wss://indexer.preprod.midnight.network/api/v0/ws
-NEXT_PUBLIC_MIDNIGHT_CONTRACT_ADDRESS=
+NEXT_PUBLIC_MIDNIGHT_CONTRACT_ADDRESS=c551aa44ed883bd49f5af5fb6282829cf2563373cb3e45fe3cab01118f706cc8
 ```
 
 *(Note: `NEXT_PUBLIC_CARDANO_POLICY_ID` is derived from your `NEXT_PUBLIC_ORGANIZER_ADDRESS` and the compiled `ticket_market` script hash `f9ec9beacee327c7ef1044002165640da166fb9393d22fffe1513ce8` in `contracts/cardano/plutus.json`.)*
