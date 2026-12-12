@@ -20,6 +20,7 @@
 
 ## 📑 Table of Contents
 
+- [🎯 Problem Statement & Target Audience](#-problem-statement--target-audience)
 1. [✨ Why NoctisPass Is Unique (Business & Engineering Value)](#-1-why-noctispass-is-unique-business--engineering-value)
 2. [🏗️ System Architecture & Tech Stack](#️-2-system-architecture--tech-stack)
 3. [🔄 End-to-End Cryptographic Lifecycle](#-3-end-to-end-cryptographic-lifecycle)
@@ -32,6 +33,24 @@
 10. [🧭 Complete Step-by-Step User Walkthrough](#-10-complete-step-by-step-user-walkthrough)
 11. [💸 How Money Moves On-Chain (Financial Flow)](#-11-how-money-moves-on-chain-financial-flow)
 12. [🩹 Troubleshooting](#-12-troubleshooting)
+- [🌱 Viability & Sustainability](#-viability--sustainability)
+
+---
+
+## 🎯 Problem Statement & Target Audience
+
+### 🔍 The Problem We Are Solving
+- **Bot Scalping & Predatory Markups:** Automated bots buy out primary ticket inventory within seconds and relist passes on secondary markets at `300%–1000%` markups, pricing genuine fans out of events.
+- **Zero Secondary-Market Royalties for Organizers:** Once a traditional ticket leaves the primary box office, artists, event organizers, and venues earn nothing from secondary resales—even though their event creates the value.
+- **Static QR Fraud & Screenshot Sharing:** Standard digital tickets rely on static barcodes or QR codes that can be screenshotted, duplicated, and shared across messaging apps, causing gate congestion and invalid entry disputes.
+- **Invasive KYC & Privacy Exposure:** Verifying age-restricted tiers (`18+`) or student discounts typically forces attendees to upload sensitive identity documents to centralized databases or expose personal attributes publicly on-chain.
+- **Our Solution:** NoctisPass combines **Cardano (Plutus V3 + CIP-68)** deterministic smart contracts with **Midnight Network Zero-Knowledge Proofs** to enforce hard resale price ceilings (`0%–25%`), automate peer-to-peer organizer royalties (`royalty_bps`), verify age and student eligibility privately in the browser without exposing personal data, and secure venue entry with 15-second rotating QR codes backed by single-use ZK nullifier burns.
+
+### 👥 Target Audience
+- **🎪 Event Organizers, Promoters & Festival Producers:** Independent concert organizers, university cultural committees, and venue promoters who want guaranteed secondary-market royalties, protection against scalpers damaging brand reputation, and instant UTXO deposit recovery (`2.5 tADA` per ticket) after events conclude.
+- **🎟️ Concertgoers, Sports Fans & University Students:** Attendees seeking fair face-value or capped resale access, verifiable authenticity, collectible CIP-68 `(222)` NFT souvenirs, and private eligibility verification (such as unlocking `50%` student discounts or `18+` VIP passes without surrendering personal ID documents).
+- **🚧 Venue Operators & Gate Security Teams:** Front-of-house turnstile staff who need fast, tamper-proof ticket validation that stops screenshot sharing and duplicate entry attempts in real time.
+- **🎫 Ethical Secondary-Market Buyers:** Fans purchasing last-minute tickets peer-to-peer who want cryptographic proof that a pass is genuine, unused, and priced within the organizer's authorized ceiling.
 
 ---
 
@@ -176,7 +195,7 @@ NoctisPass serves **three distinct personas** across **five routes**:
 
 NoctisPass supports **two execution modes** depending on your hardware and whether you want to run Docker containers:
 
-| Feature / Aspect | ⚡ Option A: Without Syncing (No-Sync Mode — **Best & Recommended**) | 🐳 Option B: With Syncing (Full Docker Stack) |
+| Feature / Aspect | ⚡ Option A: Without Syncing (No-Sync Mode — ****) | 🐳 Option B: With Syncing (Full Docker Stack) |
 | :--- | :--- | :--- |
 | **Best For** | Laptops, rapid testing, hackathons, and single-wallet live demos | Production-grade ZK circuit proving and live Midnight gateway verification |
 | **Blockchain Sync Time** | **No local sync** (queries Cardano Preprod live via Koios API proxy) | **Several minutes to hours** depending on Midnight node/proof server sync |
@@ -250,7 +269,7 @@ Create a `.env.local` file in the project root (`noctispass/.env.local`) and pas
 ```env
 # Network & No-Sync Cardano Provider (No API key needed)
 NEXT_PUBLIC_NETWORK=preprod
-NEXT_PUBLIC_KOIOS_URL=[https://preprod.koios.rest/api/v1](https://preprod.koios.rest/api/v1)
+NEXT_PUBLIC_KOIOS_URL=https://preprod.koios.rest/api/v1
 
 # Compiled Plutus V3 Smart Contract Addresses (Cardano Preprod)
 NEXT_PUBLIC_CARDANO_SCRIPT_ADDRESS=addr_test1wru7exl2em3j03l0zpzqqgt9vsx6zehmjwfaytllu9gne6qxanrau
@@ -260,8 +279,8 @@ NEXT_PUBLIC_CARDANO_POLICY_ID=<YOUR_GENERATED_POLICY_ID>
 NEXT_PUBLIC_ORGANIZER_ADDRESS=addr_test1q...your_lace_address_here #paste the Cardano receive address here
 
 # Midnight Network Endpoints (Auto-falls back locally if Docker is offline)
-NEXT_PUBLIC_PROOF_SERVER_URL=http://localhost:6300 #(If You have docker run, paste the address here, if not leaave this )
-NEXT_PUBLIC_MIDNIGHT_INDEXER_URL=[https://indexer.preprod.midnight.network/api/v0](https://indexer.preprod.midnight.network/api/v0)
+NEXT_PUBLIC_PROOF_SERVER_URL=http://localhost:6300 
+NEXT_PUBLIC_MIDNIGHT_INDEXER_URL=https://indexer.preprod.midnight.network/api/v0
 NEXT_PUBLIC_MIDNIGHT_INDEXER_WS_URL=wss://indexer.preprod.midnight.network/api/v0/ws
 NEXT_PUBLIC_MIDNIGHT_CONTRACT_ADDRESS=c551aa44ed883bd49f5af5fb6282829cf2563373cb3e45fe3cab01118f706cc8
 ```
@@ -272,7 +291,7 @@ NEXT_PUBLIC_MIDNIGHT_CONTRACT_ADDRESS=c551aa44ed883bd49f5af5fb6282829cf2563373cb
 
 ## 🚀 9. Running the Application
 
-### ⚡ Option A: Without Syncing (Fast No-Sync Mode — Recommended)
+### ⚡ Option A: Without Syncing (Fast No-Sync Mode )
 
 Starts in seconds on most machines with no Docker overhead.
 
@@ -310,7 +329,7 @@ Use this mode when you have **Docker Desktop** running and want **all features w
    *(First-time startup pulls the `midnightnetwork/proof-server:latest` image and initializes ZK proving parameters—allow ~20–30 seconds before testing the health endpoint.)*
 3. **Confirm the Proof Server is responding:**
    ```bash
-   curl [http://127.0.0.1:6300/health](http://127.0.0.1:6300/health)
+   curl http://127.0.0.1:6300/health
    ```
    *(On Windows PowerShell, run `curl.exe -i http://127.0.0.1:6300/health`.)*
 4. **Terminal 2 — Start the Midnight Fast Relayer (`:8787`):**
@@ -426,3 +445,17 @@ Network transaction fees shown below are approximate Cardano Preprod estimates a
   Press **`Ctrl + Shift + R`** (hard refresh) or open Chrome DevTools (`F12`) → **Application** → **Service Workers** → **Unregister**.
 - **🪟 Windows / WSL 1 `npx` or IPv6 connection issues:**
   Run `node.exe` directly instead of `npx` (for example, `node.exe contracts/midnight/scripts/fast-relayer.mjs` and `node.exe ./node_modules/next/dist/bin/next dev -p 3000`).
+
+---
+
+## 🌱 Viability & Sustainability
+
+### 💼 Sustainable Revenue & Adoption Model
+- **Low-Fee Primary Ticketing Protocol:** NoctisPass can operate with a transparent `1%–2%` protocol fee on primary ticket sales—substantially lower than traditional Web2 ticketing platforms that charge `15%–30%` in hidden buyer fees—making adoption immediately attractive to independent promoters, university event committees, and concert venues.
+- **Automated Secondary-Market Ecosystem Split:** While secondary resale royalties flow directly to event organizers via `royalty_bps`, an optional protocol micro-split can fund ongoing infrastructure and relayer operations without introducing middleman custody.
+- **White-Label SDK & API Integration:** Existing regional ticketing platforms and campus event portals can integrate NoctisPass's CIP-68 anti-scalping validators and Midnight ZK age/student verification modules via API without rebuilding their user interfaces from scratch.
+
+### 🔄 Long-Term Technical & Economic Sustainability
+- **Self-Cleaning Ledger Economics (`BurnExpired`):** Locking `2.5 tADA` per `(100)` Reference UTXO during the active event lifecycle and refunding it upon post-event burn aligns Cardano's min-UTXO deposit rules with long-term ledger hygiene—organizers recover their capital while fans permanently keep their `(222)` collectible NFTs.
+- **Scalable Hybrid Architecture:** Separating high-value financial settlement (Cardano) from fast, gasless gate check-ins (Midnight Relayer) ensures venue turnstiles remain responsive even under peak stadium or festival entry loads.
+- **Seamless Path to Mainnet:** Built on production **Cardano Plutus V3 / CIP-68** standards and **Midnight Ledger 9**, NoctisPass is designed to transition from Preprod to Mainnet through environment configuration updates—enabling real-world deployment across concerts, sports fixtures, conferences, and university festivals.
