@@ -300,28 +300,39 @@ Starts in seconds on most machines with no Docker overhead.
 
 Use this mode when you have **Docker Desktop** running and want **all features working end-to-end**—including Cardano Preprod smart contracts, hardware-level ZK circuit proving (`:6300`), and live Midnight Preprod gateway verification (`/gate`) powered by **Docker + Fast Relayer**.
 
-1. Open **Docker Desktop** and wait until the Docker engine is active.
-2. **Terminal 1 — Start the Midnight Proof Server container (`:6300`):**
+> **Prerequisite:** Make sure you have copied `.env.example` to `.env.local` (with `NEXT_PUBLIC_PROOF_SERVER_URL=http://localhost:6300`, your `NEXT_PUBLIC_ORGANIZER_ADDRESS`, and your derived `NEXT_PUBLIC_CARDANO_POLICY_ID`).
+
+1. **Open Docker Desktop** and wait until the Docker engine status shows **Running**.
+2. **Terminal 1 — Start the Midnight Proof Server container (`:6300`) using the root `docker-compose.yml`:**
    ```bash
    docker compose up -d
    ```
-3. Confirm the Proof Server is responding:
+   *(First-time startup pulls the `midnightnetwork/proof-server:latest` image and initializes ZK proving parameters—allow ~20–30 seconds before testing the health endpoint.)*
+3. **Confirm the Proof Server is responding:**
    ```bash
-   curl http://localhost:6300/health
+   curl [http://127.0.0.1:6300/health](http://127.0.0.1:6300/health)
    ```
+   *(On Windows PowerShell, run `curl.exe -i http://127.0.0.1:6300/health`.)*
 4. **Terminal 2 — Start the Midnight Fast Relayer (`:8787`):**
    ```bash
    node contracts/midnight/scripts/fast-relayer.mjs
    ```
    *(On Windows / WSL 1, run `node.exe contracts/midnight/scripts/fast-relayer.mjs`.)*
-
 5. **Terminal 3 — Start the Next.js frontend (`:3000`):**
    ```bash
    npm run dev
    ```
    *(On Windows / WSL 1, run `node.exe ./node_modules/next/dist/bin/next dev -p 3000`.)*
+6. **Open `http://localhost:3000`** with Lace Preprod unlocked. NoctisPass connects to your Docker Midnight Proof Server (`:6300`), Fast Relayer (`:8787`), and live Midnight Preprod gateway so every feature works together.
 
-6. Open **`http://localhost:3000`** with Lace Preprod unlocked. NoctisPass connects to your Docker Midnight Proof Server (`:6300`), Fast Relayer (`:8787`), and live Midnight Preprod gateway so every feature works together.
+#### 🛠️ Useful Docker Commands
+
+| Action | Command |
+| :--- | :--- |
+| **Check container status** | `docker compose ps` |
+| **View live Proof Server logs** | `docker compose logs -f` |
+| **Stop container when finished** | `docker compose stop` |
+| **Stop & remove container** | `docker compose down` |
 
 ---
 
