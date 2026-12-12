@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="src/images/noctispass-logo.gif" alt="NoctisPass Logo" width="320" />
+  <img src="src/assets/images/noctispass-logo.gif" alt="NoctisPass Logo" width="320" />
 </div>
 
   
