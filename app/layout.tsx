@@ -9,7 +9,6 @@ import { WalletProvider } from '@/context/WalletContext';
 import { Navbar } from '@/components/Navbar';
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
-import { RoleViewPill } from '@/components/RoleViewPill';
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
@@ -89,7 +88,6 @@ export default function RootLayout({
           <Navbar />
           <main className="pb-24 lg:pb-12">{children}</main>
           <OfflineIndicator />
-          <RoleViewPill />
         </WalletProvider>
       </body>
     </html>
