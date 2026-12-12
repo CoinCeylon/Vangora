@@ -328,6 +328,22 @@ Use this mode when you have **Docker Desktop** running and want **all features w
 
 > **Prerequisite:** Make sure you have copied `.env.example` to `.env.local` (with `NEXT_PUBLIC_PROOF_SERVER_URL=http://localhost:6300`, your `NEXT_PUBLIC_ORGANIZER_ADDRESS`, and your derived `NEXT_PUBLIC_CARDANO_POLICY_ID`).
 
+
+#### 🐋 Don't Have Docker Installed Yet?
+
+
+* **Want to install Docker Desktop on Windows 10/11 (for Option B)?** Follow these steps (see video walkthrough: [How to install Docker on Windows 11](http://www.youtube.com/watch?v=qQtyMqj-9_A)):
+  1. **Download:** Visit [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/) and download **Docker Desktop for Windows — AMD64** (for Intel/AMD processors).
+  2. **Install with WSL 2:** Run the downloaded `.exe` installer, keep the **per-user installation** option checked, select **WSL 2** as the backend engine (instead of the beta Docker VM option), and click **OK**.
+  3. **Start the Engine:** After unpacking completes, click **Close**, open **Docker Desktop** from the Start menu, accept the service agreement, and click **Skip** on the sign-in screen so the Docker engine starts locally.
+  4. **Verify Installation:** Open PowerShell or Command Prompt and run:
+     ```bash
+     docker --version
+     docker run hello-world
+     ```
+     *(Once you see `Hello from Docker!`, Docker is ready—proceed to Step 1 below to start the Midnight Proof Server container.)*
+     
+
 1. **Open Docker Desktop** and wait until the Docker engine status shows **Running**.
 2. **Terminal 1 — Start the Midnight Proof Server container (`:6300`) using the root `docker-compose.yml`:**
    ```bash
