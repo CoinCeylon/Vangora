@@ -24,14 +24,15 @@
 7. [⚙️ Installation & Environment Configuration](#️-7-installation--environment-configuration)
 8. [🚀 Running the Application](#-8-running-the-application)
 9. [🧭 Complete Step-by-Step User Walkthrough](#-9-complete-step-by-step-user-walkthrough)
-10. [💸 How Money Moves On-Chain (Financial Flow)](#-10-how-money-moves-on-chain-financial-flow)
-11. [🩹 Troubleshooting](#-11-troubleshooting)
+10. [📸 Annotated Application Walkthrough Screenshots](#-10-annotated-application-walkthrough-screenshots)
+11. [💸 How Money Moves On-Chain (Financial Flow)](#-11-how-money-moves-on-chain-financial-flow)
+12. [🩹 Troubleshooting](#-12-troubleshooting)
 
 ---
 
 ## ✨ 1. Why NoctisPass Is Unique (Business & Engineering Value)
 
-Traditional Web2 ticketing platforms—and basic NFT ticket apps—suffer from four recurring issues: scalper bots buying out supply and reselling at extreme markups, event organizers earning nothing from secondary resales, static QR codes being screenshotted and shared, and invasive KYC forms that expose customer data. NoctisPass addresses all four at the smart-contract level:
+Traditional Web2 ticketing platforms—and basic NFT ticket apps—suffer from four recurring issues: scalper bots buying out supply and reselling at extreme markups, event organizers earning nothing from secondary resales, static QR codes being screenshotted and shared, and invasive KYC forms that expose customer data. NoctisPass solves all four at the smart-contract level:
 
 * 🛡️ **On-Chain Anti-Scalping Price Ceilings (`ResellTicket`):**
   Every ticket is minted as an atomic **CIP-68 token pair**—a `(222)` User NFT held by the fan and a `(100)` Reference NFT locked inside the `ticket_market` Plutus V3 smart contract (`addr_test1wru7...`). The organizer sets a strict maximum resale markup (`0%` to `25%`) at mint time. Any transaction attempting to resell a ticket above `max_resale_price_lovelace` is rejected on-chain by the Cardano validator.
@@ -40,7 +41,7 @@ Traditional Web2 ticketing platforms—and basic NFT ticket apps—suffer from f
 * 🔐 **Zero-Knowledge Tier Eligibility (Privacy-First):**
   Fans unlock restricted tiers—such as **18+ VIP Deck** (`birthYear <= 2008`) or **University Student (`-50%` discount)**—by generating a **Midnight Zero-Knowledge Proof** locally in their browser. Only a cryptographic commitment hash is stored on-chain; names, birth years, and student IDs stay private in the user's browser.
 * ⏱️ **Anti-Screenshot 15-Second Rotating QR + Nullifier Burn (`/gate`):**
-  Tickets in `/my-tickets` display a live QR code that rotates every **15 seconds**. At the venue entrance, the Gate Scanner burns the ticket's single-use Midnight ZK `nullifierHex` and updates the Cardano `(100)` Reference datum to `is_used = True` (`MarkUsed`). Reusing an old screenshot or scanning the same pass twice triggers an immediate **ACCESS DENIED** replay block.
+  Tickets in `/my-tickets` display a live QR code that rotates every **15 seconds**. At the venue entrance, the Gate Scanner burns the ticket's single-use Midnight ZK `nullifierHex` and updates the Cardano `(100)` Reference datum to `is_used = True` (`MarkUsed`). Reusing an old screenshot or scanning the same pass twice triggers an immediate **ENTRY DENIED** replay block.
 * 🔥 **Post-Event Treasury Recovery (`BurnExpired`):**
   On Cardano, each `(100)` Reference UTXO locks **`2.5 tADA`** inside the smart contract as a minimum-UTXO deposit. Once an event ends or tickets are used, the organizer can click **Burn & Reclaim** in `/organizer` to permanently burn the `(100)` Reference NFT and refund the **`2.5 tADA` deposit** back into their wallet—while the fan keeps their `(222)` NFT as a collectible digital souvenir.
 * 🪪 **Passwordless Smart Wallet Detection + `"View As"` Pill (`/portal`):**
@@ -62,8 +63,6 @@ Traditional Web2 ticketing platforms—and basic NFT ticket apps—suffer from f
 
 ## 🎭 3. System Roles & Navigation
 
-NoctisPass serves **three distinct personas** across **five routes**:
-
 | Role / Persona | Route | On-Chain Authority | Core Capabilities |
 | :--- | :--- | :--- | :--- |
 | **🎟️ Customer / Fan (Buyer)** | `/` (**Marketplace**) | Buyer Lace Wallet + Midnight ZK Proof | Browses upcoming events, proves 18+ or student eligibility privately via ZK witness, and mints/buys CIP-68 passes. |
@@ -76,8 +75,6 @@ NoctisPass serves **three distinct personas** across **five routes**:
 
 ## ⚡ 4. Setup Modes: Without Syncing (Best) vs. With Syncing (Docker)
 
-NoctisPass supports **two execution modes** depending on your hardware and whether you want to run Docker containers:
-
 | Feature / Aspect | ⚡ Option A: Without Syncing (No-Sync Mode — **Best & Recommended**) | 🐳 Option B: With Syncing (Full Docker Stack) |
 | :--- | :--- | :--- |
 | **Best For** | Laptops, rapid testing, hackathons, and single-wallet live demos | Production-grade ZK circuit proving and live Midnight gateway verification |
@@ -86,20 +83,13 @@ NoctisPass supports **two execution modes** depending on your hardware and wheth
 | **Cardano Minting, Buying, P2P Resale & `BurnExpired`** | **Live on Cardano Preprod** | **Live on Cardano Preprod** |
 | **Gate Scanner (`/gate`) & Midnight ZK Checks** | **Testable locally** via `fast-relayer.mjs` (`:8787`) or built-in local commitment & `.spent-nullifiers.json` replay tracking (**does not run** the external Midnight Proof Server or live Midnight gateway checker) | Runs the full **Midnight Proof Server (`:6300`)** + **Midnight Gateway Relayer (`:8787`)** for hardware-level ZK proof generation and live Midnight Preprod gateway checks |
 
-> 💡 **Which one should you choose?**
-> Choose **Option A (Without Syncing)** for most development, testing, and demo sessions—it starts in seconds with no local chain syncing, executes real Plutus V3 smart-contract transactions on Cardano Preprod, and still lets you test `/gate` QR verification and replay-attack blocking locally. Switch to **Option B (With Docker)** when you have Docker installed and want to test full Midnight Proof Server (`:6300`) and live Midnight gateway checker verification.
-
 ---
 
 ## 🔗 5. Prerequisites, APIs & Explorer Links
 
-### 📦 Software Prerequisites
 * **Node.js (v20 or v22 LTS):** [https://nodejs.org/](https://nodejs.org/)
 * **Lace Wallet Browser Extension (Chrome / Brave / Edge):** [https://www.lace.io/](https://www.lace.io/)
 * **Docker Desktop (Only needed for Option B — Full Midnight Proof Server & Gateway):** [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
-* **Aiken Compiler (Optional — compiled Plutus V3 scripts are already bundled in `contracts/cardano/plutus.json`):** [https://aiken-lang.org/](https://aiken-lang.org/)
-
-### 🌐 APIs & Blockchain Explorers Used
 * **🚰 Cardano Preprod Testnet Faucet (Free tADA):** [https://docs.cardano.org/cardano-testnets/tools/faucet/](https://docs.cardano.org/cardano-testnets/tools/faucet/)
 * **📡 Koios Preprod REST API (No-Sync Cardano Provider):** `https://preprod.koios.rest/api/v1` (proxied locally via `/api/koios` — **no API key required**)
 * **🔍 Cardano Preprod Block Explorer (Cexplorer):** [https://preprod.cexplorer.io](https://preprod.cexplorer.io)
@@ -109,181 +99,80 @@ NoctisPass supports **two execution modes** depending on your hardware and wheth
 
 ## 👛 6. Beginner's Guide: Lace Wallet, Free tADA & Collateral
 
-If you are brand new to Cardano, follow these steps once to set up your browser wallet:
-
-### Step 6.1: Install Lace & Switch to Preprod Testnet
-1. Install the **Lace Wallet** browser extension from [https://www.lace.io/](https://www.lace.io/) and create a wallet (write down your 24-word recovery phrase securely).
-2. Open Lace, click your **Profile Avatar / Gear Icon** (top-right corner), and open **Settings**.
-3. Click **Network** and switch from `Mainnet` to **`Preprod`**.
-4. Return to the Lace home screen, click **Receive**, and copy your testnet address (it starts with **`addr_test1...`**).
-
-### Step 6.2: Claim Free Test ADA (`tADA`)
-1. Open the **Cardano Preprod Faucet**: [https://docs.cardano.org/cardano-testnets/tools/faucet/](https://docs.cardano.org/cardano-testnets/tools/faucet/)
-2. Select **Environment: Preprod Testnet** and **Action: Receive test ADA**.
-3. Paste your `addr_test1...` address, complete the CAPTCHA, and click **Request Funds**.
-4. Wait ~20–30 seconds until **`10,000 tADA`** appears in your Lace wallet.
-
-### Step 6.3: Enable Wallet Collateral (Required for Smart Contracts)
-Cardano Plutus V3 smart contracts require a dedicated **`5 tADA` collateral UTXO** in your wallet before you can mint, buy, resell, scan at the gate, or burn tickets.
-
-1. Open **Lace** → click the **Profile / Gear Icon** (top right) → **Settings**.
-2. Scroll down and select **Collateral**.
-3. Enter your Lace spending password and click **Set Collateral** (Lace automatically splits a `5 tADA` collateral UTXO from your balance).
-4. Confirm that Collateral displays **Active (`5 tADA`)**.
-
-### 📸 Lace Preprod & Collateral Setup Preview
-
-| 1. Switch Lace to Preprod & Claim tADA | 2. Activate 5 tADA Smart-Contract Collateral |
-| :---: | :---: |
-| ![Lace Preprod Network](docs/screenshots/01-lace-preprod-network.png) | ![Lace Collateral Active](docs/screenshots/02-lace-set-collateral.png) |
+1. **Install Lace & Switch to Preprod:** Install [Lace Wallet](https://www.lace.io/), create your wallet, open **Settings → Network**, and select **`Preprod`**. Copy your `addr_test1...` address from **Receive**.
+2. **Claim Free tADA:** Paste your `addr_test1...` address into the [Cardano Preprod Faucet](https://docs.cardano.org/cardano-testnets/tools/faucet/) and request **`10,000 tADA`**.
+3. **Set Up Wallet Collateral (Mandatory for Smart Contracts):**
+   * Open **Lace → Settings → Collateral**.
+   * Enter your spending password and click **Set Collateral** to dedicate a **`5 tADA`** collateral UTXO.
 
 ---
 
 ## ⚙️ 7. Installation & Environment Configuration
 
-### Step 7.1: Clone & Install Packages
 ```bash
 git clone <your-repo-url> noctispass
 cd noctispass
 npm install
 ```
 
-### Step 7.2: Create `.env.local`
-Create a `.env.local` file in the project root (`noctispass/.env.local`) and paste your Lace `addr_test1...` address into `NEXT_PUBLIC_ORGANIZER_ADDRESS`:
+Create `.env.local` in the project root:
 
 ```env
-# Network & No-Sync Cardano Provider (No API key needed)
 NEXT_PUBLIC_NETWORK=preprod
-NEXT_PUBLIC_KOIOS_URL=[https://preprod.koios.rest/api/v1](https://preprod.koios.rest/api/v1)
-
-# Compiled Plutus V3 Smart Contract Addresses (Cardano Preprod)
+NEXT_PUBLIC_KOIOS_URL=https://preprod.koios.rest/api/v1
 NEXT_PUBLIC_CARDANO_SCRIPT_ADDRESS=addr_test1wru7exl2em3j03l0zpzqqgt9vsx6zehmjwfaytllu9gne6qxanrau
 NEXT_PUBLIC_CARDANO_POLICY_ID=<YOUR_GENERATED_POLICY_ID>
-
-# Your Lace Preprod Wallet Address (Receives Primary Sales & Secondary Royalties)
 NEXT_PUBLIC_ORGANIZER_ADDRESS=addr_test1q...your_lace_address_here
-
-# Midnight Network Endpoints (Auto-falls back locally if Docker is offline)
 NEXT_PUBLIC_PROOF_SERVER_URL=http://localhost:6300
-NEXT_PUBLIC_MIDNIGHT_INDEXER_URL=[https://indexer.preprod.midnight.network/api/v0](https://indexer.preprod.midnight.network/api/v0)
+NEXT_PUBLIC_MIDNIGHT_INDEXER_URL=https://indexer.preprod.midnight.network/api/v0
 NEXT_PUBLIC_MIDNIGHT_INDEXER_WS_URL=wss://indexer.preprod.midnight.network/api/v0/ws
 NEXT_PUBLIC_MIDNIGHT_CONTRACT_ADDRESS=
 ```
-
-*(Note: `NEXT_PUBLIC_CARDANO_POLICY_ID` is derived from your `NEXT_PUBLIC_ORGANIZER_ADDRESS` and the compiled `ticket_market` script hash `f9ec9beacee327c7ef1044002165640da166fb9393d22fffe1513ce8` in `contracts/cardano/plutus.json`.)*
 
 ---
 
 ## 🚀 8. Running the Application
 
 ### ⚡ Option A: Without Syncing (Fast No-Sync Mode — Recommended)
-
-Starts in seconds on most machines with no Docker overhead.
-
-1. **Terminal 1 — Start the No-Sync Midnight Fast Relayer:**
-   ```bash
-   node scripts/fast-relayer.mjs
-   ```
-   *(On Windows / WSL 1, run `node.exe scripts/fast-relayer.mjs`.)*
-
-2. **Terminal 2 — Start the NoctisPass Web App:**
-   ```bash
-   npm run dev
-   ```
-   *(On Windows / WSL 1, run `node.exe ./node_modules/next/dist/bin/next dev -p 3000`.)*
-
-3. Open **`http://localhost:3000`** in Chrome/Brave with your Lace Preprod extension unlocked.
-
----
+1. **Terminal 1:** `node scripts/fast-relayer.mjs` *(Windows/WSL 1: `node.exe scripts/fast-relayer.mjs`)*
+2. **Terminal 2:** `npm run dev` *(Windows/WSL 1: `node.exe ./node_modules/next/dist/bin/next dev -p 3000`)*
+3. Open **`http://localhost:3000`** with Lace Preprod unlocked.
 
 ### 🐳 Option B: With Syncing (Full Docker Midnight Proof Server & Gateway)
-
-Use this mode if you have **Docker Desktop** running and want full hardware ZK circuit proving (`:6300`) plus live Midnight Preprod gateway verification (`:8787`).
-
-1. Open **Docker Desktop** and wait until the Docker engine is active.
-2. Start the Midnight Proof Server and Gateway Relayer containers:
-   ```bash
-   docker compose up -d
-   ```
-3. Confirm the Proof Server is responding:
-   ```bash
-   curl http://localhost:6300/health
-   ```
-4. Start the Next.js frontend:
-   ```bash
-   npm run dev
-   ```
-5. Open **`http://localhost:3000`**. NoctisPass automatically connects to your local Midnight Proof Server (`:6300`) and Midnight Gateway Relayer (`:8787`).
+1. Start Docker containers: `docker compose up -d`
+2. Verify proof server: `curl http://localhost:6300/health`
+3. Start frontend: `npm run dev` and open **`http://localhost:3000`**.
 
 ---
 
 ## 🧭 9. Complete Step-by-Step User Walkthrough
 
-You can walk through the entire ticket lifecycle using **one Lace Preprod wallet** (during minting, your organizer wallet is also authorized as the default gate operator so you can demo every role without switching wallets).
-
-### Step 1: Connect Wallet & Inspect Your Role (`/portal`)
-1. Click **Connect Wallet** in the top navigation bar (or click **Role Hub** on the bottom-right floating pill to open **`http://localhost:3000/portal`**).
-2. Approve the connection request in **Lace**.
-3. Use the floating **`"View As"` Pill** (`Fan` | `Organizer` | `Gate`) at the bottom-right of any page to switch perspectives in one click.
-
-### Step 2: Create an Event & Mint a CIP-68 Ticket Pair (`/organizer`)
-1. Switch the `"View As"` pill to **Organizer** and open **`/organizer`**.
-2. Fill in your event rules:
-   * **Event Identifier:** e.g., `COLOMBO_SUNSET_2026`
-   * **Base Price (`tADA`):** e.g., `25`
-   * **Max Resale Markup (`0–25%`):** e.g., `10` (locks an on-chain resale ceiling of `27.5 tADA`)
-   * **Organizer Royalty (`%`):** e.g., `5` (`500 bps`)
-   * **Midnight ZK Requirements:** Toggle **18+ Age Proof** or **University Student (`-50%`)**.
-3. Click **Mint CIP-68 Ticket on Preprod** and sign in Lace.
-4. Wait ~20 seconds for Cardano Preprod confirmation:
-   * The `(100)` Reference NFT + `2.5 tADA` locks inside `addr_test1wru7...` (shown in the **Live `ticket_market` Script UTXOs** table on the right).
-   * The `(222)` User NFT lands in your wallet.
-
-### Step 3: Buy a Ticket from the Marketplace with a ZK Proof (`/`)
-1. Switch the `"View As"` pill to **Fan** and open **`/`** (**Marketplace**).
-2. Select an event card and pick a restricted tier:
-   * **18+ VIP Deck:** Enter a qualifying birth year (e.g., `2002`).
-   * **University Student (`-50%`):** Enter a student ID (e.g., `RUSL_23_042`).
-3. Click **Generate Midnight ZK Proof & Buy Ticket**. NoctisPass generates your zero-knowledge eligibility witness locally in the browser without exposing raw personal data on-chain, then opens Lace to sign the purchase.
-
-### Step 4: Display Rotating Gate QR & Resell P2P Under Caps (`/my-tickets`)
-1. Open **`/my-tickets`** (**Fan Ticket Vault**).
-2. **Venue Entry QR:** Click **Show 15s Rotating Gate QR**. The QR payload updates every **15 seconds** so screenshots expire quickly. Click **Copy QR Payload** for fast testing.
-3. **Anti-Scalping P2P Resale:** Enter a buyer's `addr_test1...` address and a resale price:
-   * Entering a price **above** the `Max Resale Cap` (e.g., `40 tADA` on a `27.5 tADA` cap) is blocked by both the UI and the Plutus V3 validator.
-   * Entering a valid price (e.g., `27 tADA`) and clicking **Resell Ticket On-Chain** atomically sends `5%` royalty to the organizer, `95%` to you, and transfers the `(222)` NFT to the buyer.
-
-### Step 5: Verify Entry & Block Replay Attacks at the Gate (`/gate`)
-1. Switch the `"View As"` pill to **Gate** and open **`/gate`** (**Venue Gate Scanner**).
-2. Scan the rotating QR code with your camera or paste the copied QR payload into the input box.
-3. Click **Verify Ticket & Burn Gate Nullifier** and sign in Lace:
-   * **First Scan:** Midnight burns the single-use nullifier and Cardano updates the `(100)` Reference UTXO datum to `is_used = True` (`MarkUsed`). The scanner shows **ACCESS GRANTED**.
-   * **Second Scan (Replay Test):** Submit the same QR payload again—NoctisPass immediately blocks it with **ACCESS DENIED — Ticket nullifier already spent**.
-
-### Step 6: Burn Expired Tickets & Reclaim 2.5 tADA Deposits (`/organizer`)
-1. Return to **`/organizer`** and click **Refresh Script UTXOs**.
-2. Tickets scanned at the gate now show **`USED`** in the status column.
-3. Click **Burn & Reclaim** on a used or expired ticket and sign in Lace:
-   * Both `ticket_market.spend` (`BurnExpired`) and `ticket_policy.mint` (`BurnTicketPair`) execute atomically.
-   * The `(100)` Reference NFT is burned (`-1`), and the locked **`2.5 tADA`** deposit returns directly to your Organizer Lace wallet.
-
-### 📸 NoctisPass Application Walkthrough Preview
-
-| Smart Wallet Detection & Role Hub (`/portal`) | Organizer Studio & Burn Reclaim (`/organizer`) |
-| :---: | :---: |
-| ![Role Command Center](docs/screenshots/03-role-command-center.png) | ![Organizer Mint and Burn](docs/screenshots/04-organizer-mint-and-burn.png) |
-
-| Midnight ZK Tier Checkout (`/`) | 15s Rotating QR & Capped Resale (`/my-tickets`) |
-| :---: | :---: |
-| ![Marketplace ZK Proof](docs/screenshots/05-marketplace-zk-proof.png) | ![My Tickets QR and Resale](docs/screenshots/06-my-tickets-qr-resale.png) |
-
-| Venue Gate Scanner — Entry & Replay Protection (`/gate`) |
-| :---: |
-| ![Gate Scanner Result](docs/screenshots/07-gate-scanner-result.png) |
+1. **Connect Wallet & Switch Roles (`/portal`):** Click **Connect Wallet** in the navbar or use the bottom-right **`"View As"` pill** (`Fan` | `Organizer` | `Gate`).
+2. **Mint CIP-68 Ticket Pair (`/organizer`):** Configure event ID, base price, max resale markup (`0–25%`), royalty `%`, and Midnight ZK requirements, then click **Mint CIP-68 Ticket on Preprod**.
+3. **Buy with Midnight ZK Privacy (`/`):** Select an event tier (`18+ VIP Deck` or `Student -50%`), generate your local ZK eligibility proof, and sign in Lace.
+4. **15s Rotating Gate QR & Anti-Scalping Resale (`/my-tickets`):** Open your ticket's 15-second rotating QR pass or test peer-to-peer resale under the on-chain price ceiling.
+5. **Gate Verification & Replay Block (`/gate`):** Scan or paste the QR payload to burn the single-use Midnight nullifier and set `is_used = True` on Cardano (`ACCESS GRANTED`), then rescan to verify replay blocking (`ENTRY DENIED`).
+6. **Burn Expired Tickets & Reclaim 2.5 tADA (`/organizer`):** Click **Burn & Reclaim** on a used or expired script UTXO to execute `BurnExpired` and refund the locked `2.5 tADA` deposit to your wallet.
 
 ---
 
-## 💸 10. How Money Moves On-Chain (Financial Flow)
+## 📸 10. Annotated Application Walkthrough Screenshots
+
+| 1. Marketplace & Live CIP-68 Reference Passes (`/`) | 2. Organizer Studio: Mint & Burn Reclaim (`/organizer`) |
+| :---: | :---: |
+| ![Marketplace ZK Events](docs/screenshots/01-marketplace-zk-events.png) | ![Organizer Mint and Burn](docs/screenshots/02-organizer-mint-and-burn.png) |
+
+| 3. On-Chain Anti-Scalping Price Cap Enforcer (`/my-tickets`) | 4. 15-Second Rotating Anti-Screenshot Gate QR (`/my-tickets`) |
+| :---: | :---: |
+| ![Anti-Scalping Cap Enforcer](docs/screenshots/03-my-tickets-anti-scalping-cap.png) | ![15s Rotating Gate QR](docs/screenshots/04-my-tickets-rotating-qr.png) |
+
+| 5. Gate Scanner: ZK & Cardano MarkUsed Verified (`/gate`) | 6. Gate Scanner: Duplicate / Screenshot Replay Blocked (`/gate`) |
+| :---: | :---: |
+| ![Gate Access Granted](docs/screenshots/05-gate-scanner-access-granted.png) | ![Gate Replay Denied](docs/screenshots/06-gate-scanner-replay-denied.png) |
+
+---
+
+## 💸 11. How Money Moves On-Chain (Financial Flow)
 
 Network transaction fees shown below are approximate Cardano Preprod estimates and vary slightly with script execution steps.
 
@@ -296,13 +185,9 @@ Network transaction fees shown below are approximate Cardano Preprod estimates a
 
 ---
 
-## 🩹 11. Troubleshooting
+## 🩹 12. Troubleshooting
 
-* **⚠️ `Lace wallet has no collateral UTXO configured`:**
-  Open Lace → **Settings** → **Collateral** → **Set Collateral** (requires at least `10 tADA` in your Preprod wallet).
-* **🔄 Changes to `.env.local` do not take effect:**
-  Next.js reads `NEXT_PUBLIC_*` environment variables at startup. Stop the dev server (`Ctrl + C`) and restart `npm run dev`.
-* **🧹 Stale browser cache after updating UI components:**
-  Press **`Ctrl + Shift + R`** (hard refresh) or open Chrome DevTools (`F12`) → **Application** → **Service Workers** → **Unregister**.
-* **🪟 Windows / WSL 1 `npx` or IPv6 connection issues:**
-  Run `node.exe` directly instead of `npx` (for example, `node.exe scripts/fast-relayer.mjs` and `node.exe ./node_modules/next/dist/bin/next dev -p 3000`).
+* **⚠️ `Lace wallet has no collateral UTXO configured`:** Open Lace → **Settings → Collateral → Set Collateral** (`5 tADA`).
+* **🔄 Changes to `.env.local` do not take effect:** Stop the dev server (`Ctrl + C`) and restart `npm run dev`.
+* **🧹 Stale browser cache after updating UI components:** Press **`Ctrl + Shift + R`** or unregister the localhost Service Worker in Chrome DevTools (`F12` → **Application → Service Workers**).
+* **🪟 Windows / WSL 1 `npx` or IPv6 connection issues:** Run `node.exe` directly (`node.exe scripts/fast-relayer.mjs` and `node.exe ./node_modules/next/dist/bin/next dev -p 3000`).
