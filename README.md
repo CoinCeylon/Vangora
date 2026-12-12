@@ -1,10 +1,17 @@
 <div align="center">
-  <img src="src/assets/images/noctispass-logo.gif" alt="NoctisPass Logo" width="320" />
-</div>
+  <img src="src/assets/images/noctispass-logo.gif" alt="NoctisPass Logo" width="420" />
 
-  
+
+
+
+
 
 # 🌙 NoctisPass — Privacy-Preserving Anti-Scalping Ticketing on Cardano & Midnight
+</div>
+
+
+<div align="center">
+  <img src="src/assets/images/noctispass-logo.svg" alt="NoctisPass Logo" width="420" />
 
 [![Cardano Preprod](https://img.shields.io/badge/Cardano-Preprod%20Plutus%20V3-0033AD?logo=cardano&logoColor=white)](https://preprod.cexplorer.io)
 [![Midnight Network](https://img.shields.io/badge/Midnight-Ledger%209%20ZK%20Proofs-6D28D9)](https://docs.midnight.network)
@@ -14,6 +21,7 @@
 **NoctisPass** is a dual-chain Web3 event ticketing platform built on **Cardano (Plutus V3 + CIP-68)** and **Midnight Network (Zero-Knowledge Proofs)**. It enforces resale price ceilings on-chain, automates secondary-market organizer royalties, prevents static QR screenshot sharing at venue entrances, and verifies attendee eligibility (such as **18+ VIP access** or **University Student discounts**) without exposing personal identity data on-chain.
 
 ---
+</div>
 
 </div>
 
