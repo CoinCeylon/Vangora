@@ -21,12 +21,29 @@
 **NoctisPass** is a dual-chain Web3 event ticketing platform built on **Cardano (Plutus V3 + CIP-68)** and **Midnight Network (Zero-Knowledge Proofs)**. It enforces resale price ceilings on-chain, automates secondary-market organizer royalties, prevents static QR screenshot sharing at venue entrances, and verifies attendee eligibility (such as **18+ VIP access** or **University Student discounts**) without exposing personal identity data on-chain.
 
 ---
+
+## 🎬 Demo Video
+
+[![Watch NoctisPass Full End-to-End Demo](https://img.shields.io/badge/▶_Watch_Full_Demo_Video-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/cQRMCDInc1M)
+
 </div>
 
 </div>
+
+**What This Walkthrough Covers:**
+- **Wallet & Proof Server Setup:** Connecting **Lace Wallet** (`Cardano #0` + `Midnight #0`), verifying `Proof Server Reachable`, and syncing live Preprod UTXOs via Koios.
+- **Zero-Knowledge Ticket Checkout (`/`):** Unlocking the **University Student (`-50%`)** tier via a local Midnight ZK proof without exposing personal credentials on-chain, and minting the atomic **CIP-68 `(100)` + `(222)`** NFT pair.
+- **Anti-Screenshot QR & Gate Verification (`/my-tickets` → `/gate`):** Presenting the **15-second rotating gate QR**, burning the single-use Midnight ZK nullifier at the gate scanner, and executing `MarkUsed` on Cardano Preprod.
+- **Deposit Reclaim & Organizer Studio (`/my-tickets` → `/organizer`):** Burning a used ticket to reclaim the locked `~2.5 tADA` deposit and minting a new event with on-chain resale caps and organizer royalties.
+
+---
+
+---
+
 
 ## 📑 Table of Contents
 
+- [🎬 Demo Video](#-demo-video)
 - [🎯 Problem Statement & Target Audience](#-problem-statement--target-audience)
 1. [✨ Why NoctisPass Is Unique (Business & Engineering Value)](#-1-why-noctispass-is-unique-business--engineering-value)
 2. [🏗️ System Architecture & Tech Stack](#️-2-system-architecture--tech-stack)
@@ -484,5 +501,4 @@ Network transaction fees shown below are approximate Cardano Preprod estimates a
 - **Seamless Path to Mainnet:** Built on production **Cardano Plutus V3 / CIP-68** standards and **Midnight Ledger 9**, NoctisPass is designed to transition from Preprod to Mainnet through environment configuration updates—enabling real-world deployment across concerts, sports fixtures, conferences, and university festivals.
 
 
-### Demo Video (Youtube)
-- **https://youtu.be/cQRMCDInc1M** 
+
