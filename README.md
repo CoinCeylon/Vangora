@@ -339,7 +339,7 @@ Starts in seconds on most machines with no Docker overhead.
 
 ---
 
-### 🐳 Option B: With Syncing (Full Docker Proof Server + Fast Relayer — Everything Works)
+### 🐳 Option B: With Syncing (Full Docker Proof Server + Fast Relayer — Everything Works Recomend for Complete testing)
 
 Use this mode when you have **Docker Desktop** running and want **all features working end-to-end**—including Cardano Preprod smart contracts, hardware-level ZK circuit proving (`:6300`), and live Midnight Preprod gateway verification (`/gate`) powered by **Docker + Fast Relayer**.
 
